@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Static e-commerce showcase for **Pauli Encanto**, a Colombian macramé artisan business. No build tooling — pure HTML/CSS/JavaScript served as-is.
+Static e-commerce showcase for **Pauli Encanto**, a Colombian macramé artisan business. No build tooling: pure HTML/CSS/JavaScript served as-is. Deployed by Vercel from GitHub `main` (project `web-site-macrame`).
 
 ## Running Locally
 
@@ -16,25 +16,28 @@ Then open `http://localhost:8000`. No install, no build step.
 
 ## Architecture
 
-Three files make up the entire site:
+- **`index.html`**: single page in Spanish. Fixed navbar > hero (layered stage: photo plate, wooden rod, two hanging product tags) > facts strip > catalog (`#catalogo`, filled by JS) > taller > "Cómo pedir" (scroll-drawn cord that ties a knot per step) > WhatsApp order form (`#pedido`) > footer. Holds an inline SVG icon sprite (`#i-<name>` symbols, Lucide paths); use icons with `<svg class="ic"><use href="#i-name"/></svg>`. No icon library is loaded.
+- **`productos.js`**: `CATEGORIAS` map and the `productos` array (data only).
+- **`script.js`**: rendering and behavior.
+  - `renderizarFiltros()` / `renderizarCatalogo(categoria)`: filter chips and cards.
+  - `crearTarjetaProducto(producto, indice)`: card with lazy carousel (only the first slide loads; others load on navigation).
+  - Basket (`cesta`, persisted in `localStorage` key `pauli-cesta`) and the WhatsApp form: `componerMensaje()` builds the message, `validar()` requires a name plus at least one piece, interest chip or detail. Live message preview.
+  - `configurarMovimiento()`: one rAF-throttled scroll handler; hero depth, cord drawing and inset parallax run only while their section is on screen. Honors `prefers-reduced-motion`.
+- **`styles.css`**: all styles, tokens in `:root`. Breakpoints at 1080px, 860px and 560px. Self-hosted fonts in `fonts/` (Playfair Display + Manrope, latin subset).
+- **`vercel.json`**: cache headers for fonts, images, CSS/JS.
 
-- **`index.html`** — Single-page layout in Spanish: fixed navbar → hero → "Nosotros" section → product catalog grid → footer. The catalog `<div id="catalogo">` is empty on load; JavaScript populates it.
-- **`styles.css`** — All styles. Uses CSS custom properties for the earthy color palette (`#f5f0ea`, `#a67c52`, `#5c4a2a`). Responsive breakpoints at 768px and 480px. Three Google Fonts: Playfair Display (headings), Cormorant Garamond (editorial text), Lato (body).
-- **`script.js`** — Product data array + rendering logic. Key functions:
-  - `crearTarjetaProducto(producto)` — builds a product card DOM element
-  - `renderizarCatalogo()` — iterates the data array and injects cards into `#catalogo`
-  - `configurarLightbox()` — image zoom overlay with Escape key support
-  - Navbar gets a CSS shadow class after 50px scroll
+## Product Data and Images
 
-## Product Data
+Each product: `nombre`, `categoria` (key of `CATEGORIAS`), `imagenes` (photo keys), `material`, optional `medidas`, `color`, `nota`, and `precio` (COP integer, `null` = price on request).
 
-All product catalog data lives in the `productos` array at the top of `script.js`. Each product object has: `nombre`, `imagen` (filename in `images/`), `material`, `medidas`, `precio` (COP integer), and optional `nota`.
+Photos exist only as WebP in `images/web/<key>-400.webp`, `-640.webp` and `-1200.webp` (lightbox). To add a photo, export the three sizes, for example:
 
-## External Dependencies (CDN only)
+```
+cwebp -q 70 -m 6 -resize 640 0 -metadata none foto.jpg -o images/web/<key>-640.webp
+```
 
-- Lucide Icons — `https://unpkg.com/lucide@latest`
-- Google Fonts — Playfair Display, Cormorant Garamond, Lato
+(same for 400 and 1100 → `-1200.webp`), then reference `<key>` in `productos.js`.
 
 ## WhatsApp Integration
 
-The "Comprar" button on each product card and the navbar CTA open WhatsApp at `+573126068990` with a pre-filled message encoding the product name. The URL is built in `crearTarjetaProducto()` using `encodeURIComponent`.
+All CTAs go to `+573126068990`. Card icon buttons open a chat about that product; the order form composes one message with the basket, interests, city, delivery type and timing.
