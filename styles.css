@@ -286,6 +286,30 @@ p { text-wrap: pretty; }
 .paso h3 { font-size: clamp(23px, 2.1vw, 30px); text-align: center; }
 .paso p { margin: 10px auto 0; max-width: 32ch; text-align: center; color: var(--night-soft); line-height: 1.65; }
 
+/* === FAQ === */
+.faq {
+  max-width: var(--max); margin: 0 auto; padding: var(--section) var(--gutter) 0;
+  display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start;
+}
+.faq h2 { font-size: clamp(32px, 3.6vw, 52px); letter-spacing: -0.02em; line-height: 1.05; }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  display: flex; justify-content: space-between; gap: 16px; align-items: center;
+  padding: 18px 0; cursor: pointer; list-style: none; font-weight: 600; font-size: 17px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--accent); transition: transform 0.25s var(--ease); }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p { padding: 0 0 20px; color: var(--ink-soft); max-width: 62ch; }
+
+/* No-JS catalog fallback (also read by crawlers that skip JavaScript) */
+.catalogo-estatico { list-style: none; display: contents; }
+.catalogo-estatico li { display: grid; gap: 6px; font-size: 14px; color: var(--ink-soft); }
+.catalogo-estatico h3 { font-size: 20px; color: var(--ink); order: 1; }
+.catalogo-estatico img { order: 0; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.catalogo-estatico p { order: 2; }
+
 /* === Pedido (WhatsApp form) === */
 .pedido {
   max-width: var(--max); margin: 0 auto; padding: var(--section) var(--gutter);
@@ -402,7 +426,7 @@ p { text-wrap: pretty; }
   .tag-far { left: 38%; top: 12%; width: 22%; }
   .tag-near .tag-cord { height: 76px; }
   .tag-far .tag-cord { height: 46px; }
-  .taller, .pedido { grid-template-columns: 1fr; }
+  .taller, .pedido, .faq { grid-template-columns: 1fr; }
   .taller-media { max-width: 480px; }
   .pedido-intro { position: static; }
   .cord-head { grid-template-columns: 1fr; gap: 16px; }

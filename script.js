@@ -6,6 +6,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const icono = (nombre) => `<svg class="ic" aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
+const conMacrame = (nombre) => (/macram/i.test(nombre) ? nombre : `${nombre} en macramé`);
 const formatoPrecio = (precio) =>
   precio === null ? "Precio a consultar" : `$${precio.toLocaleString("es-CO")}`;
 const urlWhatsApp = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
@@ -20,7 +21,7 @@ function crearMedia({ imagenes, nombre }) {
     .map((src, i) => {
       const srcset = `${webp(src, 400)} 400w, ${webp(src)} 640w`;
       const fuente = i === 0 ? `src="${webp(src)}" srcset="${srcset}"` : `data-src="${webp(src)}" data-srcset="${srcset}"`;
-      return `<img class="producto-imagen${i === 0 ? " activa" : ""}" ${fuente} data-full="${webp(src, 1200)}" sizes="${SIZES_TARJETA}" alt="${nombre}, foto ${i + 1} de ${imagenes.length}" width="640" height="800" loading="lazy" decoding="async" />`;
+      return `<img class="producto-imagen${i === 0 ? " activa" : ""}" ${fuente} data-full="${webp(src, 1200)}" sizes="${SIZES_TARJETA}" alt="${conMacrame(nombre)}, foto ${i + 1} de ${imagenes.length}" width="640" height="800" loading="lazy" decoding="async" />`;
     })
     .join("");
   if (imagenes.length === 1) return `<div class="producto-media">${slides}</div>`;

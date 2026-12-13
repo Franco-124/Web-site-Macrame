@@ -1,0 +1,27 @@
+# Pauli Encanto: macramé hecho a mano en Amagá, Antioquia
+User-agent: *
+Allow: /
+
+# AI search and answer engines are welcome to read and cite this site
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.pauliencanto.store/sitemap.xml

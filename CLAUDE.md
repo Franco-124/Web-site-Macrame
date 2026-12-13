@@ -38,6 +38,10 @@ cwebp -q 70 -m 6 -resize 640 0 -metadata none foto.jpg -o images/web/<key>-640.w
 
 (same for 400 and 1100 → `-1200.webp`), then reference `<key>` in `productos.js`.
 
+## SEO / AEO (generated, do not hand-edit)
+
+`node scripts/generar-seo.mjs` rewrites the blocks between `<!-- seo:jsonld|catalogo|faq:inicio -->` and `...:fin -->` in `index.html` (Store + Product ItemList + FAQPage JSON-LD, a `<noscript>` catalog for crawlers that skip JS, the visible FAQ) and regenerates `sitemap.xml` and `llms.txt`. **Run it after every change to `productos.js` or `scripts/seo-data.mjs`**, then commit the outputs. Business facts and FAQ answers live in `scripts/seo-data.mjs`; keep them true. `robots.txt` allows Google and AI crawlers. `.vercelignore` keeps `scripts/` out of the deploy.
+
 ## WhatsApp Integration
 
 All CTAs go to `+573126068990`. Card icon buttons open a chat about that product; the order form composes one message with the basket, interests, city, delivery type and timing.
