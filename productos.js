@@ -13,6 +13,20 @@ const CATEGORIAS = {
 
 const productos = [
   {
+    nombre: "Cortinas en macramé",
+    categoria: "pared",
+    imagenes: [
+      "cortinas-01",
+      "cortinas-02",
+      "cortinas-03"
+    ],
+    material: "Algodón",
+    medidas: "A la medida de tu puerta o ventana",
+    color: "Color a elección",
+    precio: null,
+    nota: "Precio a cotizar según medidas, color y material."
+  },
+  {
     nombre: "Recordatorios angelitos",
     categoria: "llaveros",
     imagenes: [
