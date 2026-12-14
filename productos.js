@@ -13,6 +13,31 @@ const CATEGORIAS = {
 
 const productos = [
   {
+    nombre: "Recordatorios angelitos",
+    categoria: "llaveros",
+    imagenes: [
+      "recordatorios-angelitos-01",
+      "recordatorios-angelitos-02"
+    ],
+    material: "Algodón + alitas y corazón en MDF",
+    precio: null,
+    nota: "Entregados en bolsa con tarjeta personalizada. Precio a consultar según cantidad."
+  },
+  {
+    nombre: "Atrapasueños en macramé",
+    categoria: "pared",
+    imagenes: [
+      "atrapasuenos-01",
+      "atrapasuenos-02",
+      "atrapasuenos-03",
+      "atrapasuenos-04"
+    ],
+    material: "Algodón + nombre en MDF",
+    color: "Color a elección",
+    precio: 120000,
+    nota: "Diferentes diseños disponibles, personalizados con el nombre que quieras."
+  },
+  {
     nombre: "Angelitos de la Navidad",
     categoria: "navidad",
     imagenes: [
@@ -96,7 +121,7 @@ const productos = [
     medidas: "lo puedes personalizar a tu gusto",
     color: "Color a elección",
     precio: null,
-    nota: "Precio varia segun diseño, color y cantidad"
+    nota: "Precio a consultar según cantidad."
   },
   {
     nombre: "Portavela o Portavaso Alma",
